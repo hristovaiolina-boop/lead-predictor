@@ -179,3 +179,127 @@ getElement("startDate").addEventListener("input", updatePrediction);
 getElement("endDate").addEventListener("input", updatePrediction);
 
 renderChart(calculatePrediction());
+
+const translations = {
+    en: {
+        language: "Language",
+        currency: "Currency",
+        startDate: "Campaign Start",
+        endDate: "Campaign End",
+        revenue: "Total Revenue",
+        orderValue: "Avg. Order Value",
+        forecast: "Campaign Forecast",
+        prospects: "Prospects",
+        leads: "Leads",
+        customers: "Customers",
+        leadRate: "Lead Response Rate",
+        prospectRate: "Prospect Response Rate",
+        month: "Month",
+        USD: "US Dollar ($)",
+        EUR: "Euro (€)",
+        GBP: "British Pound (£)",
+        error: "Please enter valid values.",
+        dateError: "Please select a valid campaign period."
+    },
+    bg: {
+        language: "Език",
+        currency: "Валута",
+        startDate: "Начало на кампанията",
+        endDate: "Край на кампанията",
+        revenue: "Общ оборот",
+        orderValue: "Средна стойност на поръчката",
+        forecast: "Прогноза за кампанията",
+        prospects: "Контакти",
+        leads: "Потенциални клиенти",
+        customers: "Клиенти",
+        leadRate: "Процент успешни продажби",
+        prospectRate: "Процент отговори от контакти",
+        month: "Месец",
+        USD: "Щатски долар ($)",
+        EUR: "Евро (€)",
+        GBP: "Британска лира (£)",
+        error: "Моля, въведете валидни стойности.",
+        dateError: "Моля, изберете валиден период."
+    }
+};
+
+const currencySymbols = {
+    USD: "$",
+    EUR: "€",
+    GBP: "£"
+};
+
+function applySettings() {
+    const language = getElement("language").value;
+    const currency = getElement("currency").value;
+    const words = translations[language];
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(function (element) {
+        const key = element.dataset.i18n;
+        element.textContent = words[key] || key;
+    });
+
+    document.querySelector('label[for="revenue"]').textContent =
+        words.revenue + " (" + currencySymbols[currency] + ")";
+
+    document.querySelector('label[for="orderValue"]').textContent =
+        words.orderValue + " (" + currencySymbols[currency] + ")";
+
+    Array.from(getElement("currency").options).forEach(function (option) {
+        option.textContent = words[option.value];
+    });
+
+    updatePrediction();
+}
+
+document.addEventListener("predictionchange", function (event) {
+    const language = getElement("language").value;
+    const words = translations[language];
+    const locale = language === "bg" ? "bg-BG" : "en-US";
+    const prediction = event.detail;
+    const chart = getElement("chart");
+    const keys = ["prospects", "leads", "customers"];
+
+    if (prediction) {
+        keys.forEach(function (key) {
+            getElement(key).textContent =
+                prediction[key].toLocaleString(locale);
+        });
+    } else {
+        getElement("error").textContent = words.error;
+    }
+
+    if (chart.textContent === "Please select a valid campaign period.") {
+        chart.textContent = words.dateError;
+        return;
+    }
+
+    if (chart.firstElementChild) {
+        Array.from(chart.firstElementChild.children).forEach(function (item, index) {
+            item.textContent = "● " + words[keys[index]];
+        });
+
+        Array.from(chart.children).slice(1).forEach(function (row) {
+            row.firstElementChild.textContent =
+                row.firstElementChild.textContent.replace("Month", words.month);
+        });
+    }
+
+    chart.querySelectorAll('[role="img"]').forEach(function (track) {
+        let details = track.title;
+
+        keys.forEach(function (key) {
+            details = details.replace(key, words[key]);
+        });
+
+        track.title = details;
+        track.setAttribute("aria-label", details.replaceAll("\n", ", "));
+    });
+});
+
+getElement("language").addEventListener("change", applySettings);
+getElement("currency").addEventListener("change", applySettings);
+
+applySettings();
