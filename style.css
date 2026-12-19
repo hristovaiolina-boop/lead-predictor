@@ -215,17 +215,3 @@ progress::-moz-progress-bar {
         padding: 18px;
     }
 }
-/* Experimental compact dashboard layout */
-@media (min-width: 1001px) {
-    .panel {
-        padding: 12px;
-    }
-
-    .result-card {
-        padding: 10px;
-    }
-
-    .result-card output {
-        font-size: 24px;
-    }
-}
