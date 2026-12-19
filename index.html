@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Lead Predictor</h1>
+    </header>
+
+    <main class="dashboard">
+
+        <aside class="settings panel">
+            <label for="language" data-i18n="language">Language</label>
+            <select id="language">
+                <option value="en">English</option>
+                <option value="bg">Български</option>
+            </select>
+
+            <label for="currency" data-i18n="currency">Currency</label>
+            <select id="currency">
+                <option value="USD">US Dollar ($)</option>
+                <option value="EUR">Euro (€)</option>
+                <option value="GBP">British Pound (£)</option>
+            </select>
+
+            <label for="startDate" data-i18n="startDate">Campaign Start</label>
+            <input type="date" id="startDate" value="2026-05-08">
+
+            <label for="endDate" data-i18n="endDate">Campaign End</label>
+            <input type="date" id="endDate" value="2026-11-04">
+
+            <label for="revenue" data-i18n="revenue">Total Revenue</label>
+            <input type="number" id="revenue" value="10000" min="0">
+
+            <label for="orderValue" data-i18n="orderValue">Avg. Order Value</label>
+            <input type="number" id="orderValue" value="1000" min="1">
+        </aside>
+
+        <section class="results">
+
+            <div class="overview panel">
+                <section class="chart-area">
+                    <h2 data-i18n="forecast">Campaign Forecast</h2>
+                    <div id="chart"></div>
+                </section>
+
+                <div class="cards">
+                    <article class="result-card">
+                        <h2 data-i18n="prospects">Prospects</h2>
+                        <span id="prospectsPercent">100%</span>
+                        <output id="prospects">125</output>
+                        <progress id="prospectsBar" value="100" max="100"></progress>
+                    </article>
+
+                    <article class="result-card">
+                        <h2 data-i18n="leads">Leads</h2>
+                        <span id="leadsPercent">20%</span>
+                        <output id="leads">25</output>
+                        <progress id="leadsBar" value="20" max="100"></progress>
+                    </article>
+
+                    <article class="result-card">
+                        <h2 data-i18n="customers">Customers</h2>
+                        <span id="customersPercent">8%</span>
+                        <output id="customers">10</output>
+                        <progress id="customersBar" value="8" max="100"></progress>
+                    </article>
+                </div>
+            </div>
+
+            <section class="controls panel">
+
+                <label for="leadRate" data-i18n="leadRate">Lead Response Rate</label>
+                <input type="range" id="leadRate" min="1" max="100" value="40">
+                <output id="leadRateValue">40%</output>
+
+                <label for="prospectRate" data-i18n="prospectRate">Prospect Response Rate</label>
+                <input type="range" id="prospectRate" min="1" max="100" value="20">
+                <output id="prospectRateValue">20%</output>
+
+            </section>
+
+            <p id="error" role="alert"></p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
